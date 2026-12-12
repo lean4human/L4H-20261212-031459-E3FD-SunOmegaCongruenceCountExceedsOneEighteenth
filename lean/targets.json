@@ -24,6 +24,30 @@
           "value": "这一项考察从给定阈值起，对每个实数截点，与自身素因子总数模十八同余的正整数个数是否严格超过截点的十八分之一。"
         }
       },
+      "review": {
+        "boundary_cases": "The first cutoff and both natural interval endpoints are included when admissible. The cutoff may be nonintegral. At one the factor count is zero. Equality in the final comparison fails.",
+        "correspondence": {
+          "conclusion": "The count of qualifying candidates is strictly greater than one eighteenth of the real cutoff.",
+          "correspondence": "Lean ranges over the reals and forms a finite natural interval with upper endpoint the natural floor. It filters by integer divisibility, then compares the real cast of the cardinality with the real quotient.",
+          "definitions": "Page two counts prime factors with multiplicity, giving zero for the empty factorization of one. The filter uses integer divisibility of the difference.",
+          "hypotheses": "Each real cutoff is at least seventy-three. A candidate is a positive integer no greater than the cutoff, and its difference from its prime-factor count is divisible by eighteen.",
+          "reviewer": "site-review-wdyhyBThqySt4abqcO11uzmTosuKrvTe_knMQO8gaig",
+          "scope": "The frozen proposition is the modulus-eighteen case of Sun’s Conjecture One dot Two. The source specifies this modulus and its own threshold in a statement that can be answered independently.",
+          "source_statement": "Page eight of Sun’s paper states the strict counting lower bound for a list of moduli that includes eighteen and gives seventy-three as its threshold."
+        },
+        "dependencies": "The frozen file imports Mathlib for the floor, finite interval, filter, multiplicity count, integer divisibility, cardinality, and real arithmetic.",
+        "domains": "The cutoff and the quotient are real. Candidate indices and the count are natural numbers. The difference and its divisibility are in the integers.",
+        "evidence": {
+          "audit_sha256": "1865e7265f12d3126189a4fec34f3bbc4877cfc45d7c72ecc79e9b936e41fbd8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ff06ac8abf5fca04e708b4a49f6bd295bf5a4f9450d58d60ae9983eb29dc64af"
+        },
+        "nonvacuity": "The cutoff seventy-three satisfies the lower bound. The prime seventy-three belongs to the interval and qualifies because the difference after subtracting its factor count is seventy-two.",
+        "preparer": "site-publication-bde5771a74adfed2701de3af12b29b29222757eb",
+        "reviewer": "site-review-wdyhyBThqySt4abqcO11uzmTosuKrvTe_knMQO8gaig",
+        "source_sha256": "dc936cccbe9f1341e4f256229edc4bb7a6384a3b005f9b2b656510b82640fc6d",
+        "target_digest": "f4660ea48dd033327b5a9152105686b110e8c21a449527c55561b57b7c6914c3"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "bde5771a74adfed2701de3af12b29b29222757eb",
         "sha256": "dc936cccbe9f1341e4f256229edc4bb7a6384a3b005f9b2b656510b82640fc6d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f4660ea48dd033327b5a9152105686b110e8c21a449527c55561b57b7c6914c3"
     }
   }
