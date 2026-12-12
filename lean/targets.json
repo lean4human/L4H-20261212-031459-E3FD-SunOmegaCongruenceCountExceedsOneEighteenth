@@ -31,11 +31,11 @@
         "locator": "Page eight, Conjecture One dot Two, the case of modulus eighteen in the strict lower bound.",
         "path": "README.md",
         "prior_credit": "Zhi-Wei Sun proposed this bound based on computations. The cited version gives the proposed threshold for modulus eighteen.",
-        "revision": "bde5771a74adfed2701de3af12b29b29222757eb",
-        "sha256": "dc936cccbe9f1341e4f256229edc4bb7a6384a3b005f9b2b656510b82640fc6d"
+        "revision": "c60324120f94158e78e6139d0403919b86893ed9",
+        "sha256": "b5de77c8de8cd511a3c740622490a165eccc0ca32af3d91378b8b47b01041f62"
       },
       "state": "preparing",
-      "target_digest": "f4660ea48dd033327b5a9152105686b110e8c21a449527c55561b57b7c6914c3"
+      "target_digest": "b2c9af278b488e369b0019e18b677a17e8d1caf6c23ed09259f38c4f1de17c6a"
     }
   }
 }
