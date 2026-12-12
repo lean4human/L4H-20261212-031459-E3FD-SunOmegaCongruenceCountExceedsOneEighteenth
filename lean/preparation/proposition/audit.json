@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equality at seventy-three is included. A noninteger cutoff keeps its real value in the quotient.",
+      "clause": "real-cutoff",
+      "conclusion": "Every cutoff admitted by the implication must satisfy the stated strict lower bound.",
+      "definitions": "The cutoff has real type, and the threshold is the real numeral seventy-three.",
+      "dependencies": "Mathlib supplies the real numbers and their order for the explicit cutoff binder.",
+      "hypotheses": "The implication has the inclusive lower bound of seventy-three as its sole cutoff hypothesis.",
+      "nonvacuity": "Taking the cutoff to be seventy-three satisfies the hypothesis and gives an instance at the boundary.",
+      "quantifiers": "Sun’s phrase “for all” becomes a universal binder over the real cutoff.",
+      "scope_and_credit": "Sun lists the threshold for eighteen on page eight of the cited preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One is included. An integer cutoff is itself eligible, and the floor is the last candidate at a noninteger cutoff.",
+      "clause": "positive-range",
+      "conclusion": "The filtered interval counts exactly the eligible members satisfying the congruence.",
+      "definitions": "The closed interval from one through the natural floor enumerates exactly the positive integers at most the real cutoff.",
+      "dependencies": "Mathlib supplies the natural floor and the finite closed interval. The explicit natural binder agrees with the interval element type.",
+      "hypotheses": "The cutoff is at least seventy-three, so its natural floor agrees with its ordinary integer floor.",
+      "nonvacuity": "At cutoff seventy-three the interval contains all integers from one through seventy-three before filtering.",
+      "quantifiers": "At each allowed cutoff, the interval supplies each candidate as a natural number.",
+      "scope_and_credit": "The positive integer range is Sun’s counting domain. The type annotation records that domain in the frozen predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty factorization of one has count zero. A repeated prime contributes once for each occurrence.",
+      "clause": "prime-factor-multiplicity",
+      "conclusion": "The factor total is cast to the integers and subtracted from the cast candidate in the test.",
+      "definitions": "ArithmeticFunction.cardFactors counts prime factors with multiplicity, matching the capital Omega definition on page two.",
+      "dependencies": "Mathlib’s ArithmeticFunction.cardFactors takes a natural argument, as supplied by the revised binder.",
+      "hypotheses": "Each argument to the factor count is positive because the interval starts at one.",
+      "nonvacuity": "Every allowed interval contains one, so the definition at one occurs in the filter.",
+      "quantifiers": "The prime-factor total is evaluated at each natural candidate in the closed interval.",
+      "scope_and_credit": "The multiplicity convention comes from Sun’s definition of capital Omega on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For candidate one the difference is one and the test excludes it. A difference of zero passes the test.",
+      "clause": "integer-divisibility",
+      "conclusion": "The filter retains exactly the candidates for which eighteen divides that difference.",
+      "definitions": "Integer divisibility of the difference means the candidate and its factor total are congruent modulo eighteen.",
+      "dependencies": "Mathlib supplies integer subtraction and divisibility and the finite-set filter on natural candidates.",
+      "hypotheses": "The terms are individually cast to integers before subtraction and the divisor is explicitly an integer.",
+      "nonvacuity": "The admissible intervals are nonempty, and divisibility gives a definite test for every candidate.",
+      "quantifiers": "Each candidate is checked against the same fixed congruence modulo eighteen.",
+      "scope_and_credit": "The fixed divisor eighteen is the corresponding explicitly listed case of Sun’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality fails the strict comparison. At noninteger cutoffs the left-hand quotient uses the unfloored cutoff.",
+      "clause": "strict-cardinality-bound",
+      "conclusion": "The Lean less-than relation puts the quotient on the left and the count on the right, matching the manuscript’s greater-than relation.",
+      "definitions": "Finite-set cardinality counts each qualifying integer once, and its real cast preserves the value.",
+      "dependencies": "Mathlib supplies finite cardinality, its coercion to real numbers, real division and strict order.",
+      "hypotheses": "The quotient uses the actual real cutoff and the positive denominator eighteen. The floor bounds only the enumeration.",
+      "nonvacuity": "The boundary cutoff is admissible and the comparison is required there and at every greater real cutoff.",
+      "quantifiers": "The strict comparison holds over the full filtered cardinality for each admissible real cutoff.",
+      "scope_and_credit": "The strict lower bound is the direction Sun states for eighteen in Conjecture One dot Two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a1497046e480e21142e517746e01a516a87ccf324b10df40f1a394fa57504bee",
+  "repository": "lean4human/L4H-20261212-031459-E3FD-SunOmegaCongruenceCountExceedsOneEighteenth",
+  "reviewer_operation": "site-review-r9dDp1Ku6Uzlm8TbA1Q7_wGnlVj6q91KkaHmNeqfOrM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The reviewed statement accounts for Sun’s whole modulus-eighteen case. It fixes the threshold at seventy-three, ranges over all admissible real cutoffs, filters the positive integers using his multiplicity convention and integer congruence, and requires the same strict lower bound. The frozen source and Lean anchors cover each component.",
+  "source_digest": "b5de77c8de8cd511a3c740622490a165eccc0ca32af3d91378b8b47b01041f62",
+  "target_id": "proposition"
+}
