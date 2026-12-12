@@ -24,6 +24,30 @@
           "value": "这一项考察从给定阈值起，对每个实数截点，与自身素因子总数模十八同余的正整数个数是否严格超过截点的十八分之一。"
         }
       },
+      "review": {
+        "boundary_cases": "The cutoff seventy-three and any candidate equal to an integral cutoff are included. The prime-factor total at one is zero and eighteen does not divide the resulting difference of one.",
+        "correspondence": {
+          "conclusion": "The number of qualifying integers is strictly greater than the real cutoff divided by eighteen.",
+          "correspondence": "The natural floor gives the inclusive integer upper endpoint. The natural prime-factor total and the candidate are cast to integers before subtraction. The cardinality is cast to a real number for comparison.",
+          "definitions": "Capital Omega counts prime factors with multiplicity, including zero factors for one. The qualifying set uses positive integers and tests integer divisibility by eighteen.",
+          "hypotheses": "The cutoff ranges over all real numbers at least seventy-three. A candidate is at least one and at most the cutoff.",
+          "reviewer": "site-review-r9dDp1Ku6Uzlm8TbA1Q7_wGnlVj6q91KkaHmNeqfOrM",
+          "scope": "The target formalizes the modulus-eighteen case explicitly proposed in Conjecture One dot Two by Zhi-Wei Sun.",
+          "source_statement": "Page eight of Sun’s preprint states a strict lower bound for the listed moduli and explicitly gives seventy-three as the threshold for eighteen."
+        },
+        "dependencies": "Mathlib supplies the number types, natural floor, inclusive finite interval, prime-factor count, divisibility and cardinality used in the statement.",
+        "domains": "The cutoff and the inequality are real-valued. Enumeration is over positive natural numbers and the congruence is tested over integers.",
+        "evidence": {
+          "audit_sha256": "f8c9f9dcb7a276c446b6e36739e4866c8517b2d077932da2eefd8af58d14774c",
+          "owner_pull_request": 2,
+          "proposal_sha256": "a1497046e480e21142e517746e01a516a87ccf324b10df40f1a394fa57504bee"
+        },
+        "nonvacuity": "Seventy-three is an admissible cutoff and the initial range contains the positive integers from one through seventy-three. The universal real cutoff has no upper bound.",
+        "preparer": "site-publication-c60324120f94158e78e6139d0403919b86893ed9",
+        "reviewer": "site-review-r9dDp1Ku6Uzlm8TbA1Q7_wGnlVj6q91KkaHmNeqfOrM",
+        "source_sha256": "b5de77c8de8cd511a3c740622490a165eccc0ca32af3d91378b8b47b01041f62",
+        "target_digest": "b2c9af278b488e369b0019e18b677a17e8d1caf6c23ed09259f38c4f1de17c6a"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "c60324120f94158e78e6139d0403919b86893ed9",
         "sha256": "b5de77c8de8cd511a3c740622490a165eccc0ca32af3d91378b8b47b01041f62"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b2c9af278b488e369b0019e18b677a17e8d1caf6c23ed09259f38c4f1de17c6a"
     }
   }
