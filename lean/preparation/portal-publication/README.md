@@ -23,3 +23,21 @@ The portal freezes the statement below and registers the exact [Lean target](../
 ## Definitions and assumptions
 
     For a positive integer $k$, $\Omega(k)$ counts its prime factors with multiplicity, with $\Omega(1)=0$. The divisibility condition is in the integers.
+
+## Source attribution
+
+Authors: Zhi-Wei Sun
+
+Location: Page eight, Conjecture One dot Two, the case of modulus eighteen in the strict lower bound.
+
+Zhi-Wei Sun proposed this bound based on computations. The cited version gives the proposed threshold for modulus eighteen.
+
+Previous manuscript commit: `bde5771a74adfed2701de3af12b29b29222757eb`
+
+## 中文题面
+
+证明或否证下列严格不等式对每个实数 $x\ge 73$ 都成立。
+
+$$
+\#\bigl\{k\in\mathbb{Z}_{>0} : k\le x,\ 18\mid \bigl(k-\Omega(k)\bigr)\bigr\}>\frac{x}{18}.
+$$
