@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove or disprove that the following strict inequality holds for every real number $x\\ge 73$.",
+      "id": "real-cutoff",
+      "lean_fragment": "∀ x : ℝ, (73 : ℝ) ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\#\\bigl\\{k\\in\\mathbb{Z}_{>0} : k\\le x,\\ 18\\mid \\bigl(k-\\Omega(k)\\bigr)\\bigr\\}>\\frac{x}{18}.\n$$",
+      "id": "positive-range",
+      "lean_fragment": "(Finset.Icc (1 : ℕ) ⌊x⌋₊)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $k$, $\\Omega(k)$ counts its prime factors with multiplicity, with $\\Omega(1)=0$. The divisibility condition is in the integers.",
+      "id": "prime-factor-multiplicity",
+      "lean_fragment": "(ArithmeticFunction.cardFactors k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\#\\bigl\\{k\\in\\mathbb{Z}_{>0} : k\\le x,\\ 18\\mid \\bigl(k-\\Omega(k)\\bigr)\\bigr\\}>\\frac{x}{18}.\n$$",
+      "id": "integer-divisibility",
+      "lean_fragment": "(18 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\#\\bigl\\{k\\in\\mathbb{Z}_{>0} : k\\le x,\\ 18\\mid \\bigl(k-\\Omega(k)\\bigr)\\bigr\\}>\\frac{x}{18}.\n$$",
+      "id": "strict-cardinality-bound",
+      "lean_fragment": "x / 18 < (qualifying.card : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bde5771a74adfed2701de3af12b29b29222757eb",
+  "reading": {
+    "en": {
+      "contribution": "The formal target counts qualifying positive integers up to each admissible real cutoff, using prime factors with multiplicity and integer divisibility. This states the modulus-eighteen conjecture in a form that admits a kernel-checked proof or disproof.",
+      "credit": "Zhi-Wei Sun proposed this bound on the basis of computations and listed its threshold on page eight of On a Pair of Zeta Functions, arXiv preprint version thirteen, dated twenty October two thousand sixteen.",
+      "motivation": "Sun asks whether agreement modulo eighteen between a positive integer and its prime-factor count gives a count that is always strictly above the uniform share of one eighteenth from the real cutoff seventy-three onward.",
+      "statement": "Prove or disprove that the following strict inequality holds for every real number $x\\ge 73$.\n\n$$\n\\#\\bigl\\{k\\in\\mathbb{Z}_{>0} : k\\le x,\\ 18\\mid \\bigl(k-\\Omega(k)\\bigr)\\bigr\\}>\\frac{x}{18}.\n$$",
+      "title": "Sun’s conjecture on the prime-factor congruence count modulo eighteen"
+    },
+    "zh": {
+      "contribution": "形式化目标对每个允许的实数截点计数，按重数计算素因子，并在整数中检验整除关系。该命题可以由 Lean 内核核验其证明或否证。",
+      "credit": "孙智伟在《一对泽塔函数》的 arXiv 预印本第十三版第八页根据计算提出这一猜想，并列出了模十八的阈值。该版日期为二〇一六年十月二十日。",
+      "motivation": "孙智伟考察正整数与自身素因子总数模十八同余的情形，猜测从实数截点七十三起，合格的正整数个数始终严格超过截点的十八分之一。",
+      "statement": "证明或否证下列严格不等式对每个实数 $x\\ge 73$ 都成立。\n\n$$\n\\#\\bigl\\{k\\in\\mathbb{Z}_{>0} : k\\le x,\\ 18\\mid \\bigl(k-\\Omega(k)\\bigr)\\bigr\\}>\\frac{x}{18}.\n$$",
+      "title": "孙智伟关于模十八的素因子同余计数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031459-E3FD-SunOmegaCongruenceCountExceedsOneEighteenth",
+  "review_scope": {
+    "boundary_cases": "The first cutoff and both natural interval endpoints are included when admissible. The cutoff may be nonintegral. At one the factor count is zero. Equality in the final comparison fails.",
+    "correspondence": {
+      "conclusion": "The count of qualifying candidates is strictly greater than one eighteenth of the real cutoff.",
+      "correspondence": "Lean ranges over the reals and forms a finite natural interval with upper endpoint the natural floor. It filters by integer divisibility, then compares the real cast of the cardinality with the real quotient.",
+      "definitions": "Page two counts prime factors with multiplicity, giving zero for the empty factorization of one. The filter uses integer divisibility of the difference.",
+      "hypotheses": "Each real cutoff is at least seventy-three. A candidate is a positive integer no greater than the cutoff, and its difference from its prime-factor count is divisible by eighteen.",
+      "reviewer": "site-review-wdyhyBThqySt4abqcO11uzmTosuKrvTe_knMQO8gaig",
+      "scope": "The frozen proposition is the modulus-eighteen case of Sun’s Conjecture One dot Two. The source specifies this modulus and its own threshold in a statement that can be answered independently.",
+      "source_statement": "Page eight of Sun’s paper states the strict counting lower bound for a list of moduli that includes eighteen and gives seventy-three as its threshold."
+    },
+    "dependencies": "The frozen file imports Mathlib for the floor, finite interval, filter, multiplicity count, integer divisibility, cardinality, and real arithmetic.",
+    "domains": "The cutoff and the quotient are real. Candidate indices and the count are natural numbers. The difference and its divisibility are in the integers.",
+    "nonvacuity": "The cutoff seventy-three satisfies the lower bound. The prime seventy-three belongs to the interval and qualifies because the difference after subtracting its factor count is seventy-two.",
+    "preparer": "site-publication-bde5771a74adfed2701de3af12b29b29222757eb",
+    "reviewer": "site-review-wdyhyBThqySt4abqcO11uzmTosuKrvTe_knMQO8gaig",
+    "source_sha256": "dc936cccbe9f1341e4f256229edc4bb7a6384a3b005f9b2b656510b82640fc6d",
+    "target_digest": "f4660ea48dd033327b5a9152105686b110e8c21a449527c55561b57b7c6914c3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page eight, Conjecture One dot Two, the case of modulus eighteen in the strict lower bound.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proposed this bound based on computations. The cited version gives the proposed threshold for modulus eighteen.",
+    "revision": "bde5771a74adfed2701de3af12b29b29222757eb",
+    "sha256": "dc936cccbe9f1341e4f256229edc4bb7a6384a3b005f9b2b656510b82640fc6d"
+  },
+  "source_digest": "dc936cccbe9f1341e4f256229edc4bb7a6384a3b005f9b2b656510b82640fc6d",
+  "sources": {
+    "README.md": {
+      "sha256": "dc936cccbe9f1341e4f256229edc4bb7a6384a3b005f9b2b656510b82640fc6d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, (73 : ℝ) ≤ x →\n    let qualifying :=\n      (Finset.Icc (1 : ℕ) ⌊x⌋₊).filter (fun k =>\n        (18 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ))\n    x / 18 < (qualifying.card : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "f4660ea48dd033327b5a9152105686b110e8c21a449527c55561b57b7c6914c3"
+  },
+  "target_id": "proposition"
+}

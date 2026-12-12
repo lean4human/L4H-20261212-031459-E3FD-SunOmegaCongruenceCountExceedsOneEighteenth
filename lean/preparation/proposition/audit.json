@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guard includes the exact cutoff seventy-three and every larger nonintegral cutoff.",
+      "clause": "real-cutoff",
+      "conclusion": "At each admissible real cutoff the natural cardinality is compared strictly with one eighteenth of that cutoff.",
+      "definitions": "The real variable is the upper limit of the counting range and supplies the numerator of the comparison bound.",
+      "dependencies": "The target imports Mathlib for the real numbers and their order. The implication encodes the original cutoff condition.",
+      "hypotheses": "Page eight lists seventy-three as the threshold for modulus eighteen, and the guard includes equality.",
+      "nonvacuity": "The real number seventy-three satisfies the guard, and every larger real number satisfies it as well.",
+      "quantifiers": "The words every real number and the universal binder over the reals quantify over the same cutoffs.",
+      "scope_and_credit": "This cutoff belongs to Sun’s modulus-eighteen case of Conjecture One dot Two on page eight of the cited version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval includes one and the natural floor, allowing the cutoff itself as a candidate when it is an integer.",
+      "clause": "positive-range",
+      "conclusion": "The divisibility filter and ensuing cardinality count each qualifying positive integer from the interval once.",
+      "definitions": "The members of this natural interval represent exactly the positive integers no greater than the real cutoff.",
+      "dependencies": "Mathlib’s finite natural interval and natural floor express the positive integer range at a real cutoff.",
+      "hypotheses": "At the stated real cutoffs the natural floor is at least seventy-three, so the interval bounds describe the intended candidates.",
+      "nonvacuity": "At the first cutoff the interval contains the natural numbers one through seventy-three.",
+      "quantifiers": "For each admissible real cutoff the finite interval ranges over positive natural numbers up to its natural floor.",
+      "scope_and_credit": "Page two introduces the positive integer convention and page eight uses that range in Sun’s congruence count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One has the empty prime factorization and factor count zero, as stated in the frozen definitions.",
+      "clause": "prime-factor-multiplicity",
+      "conclusion": "This count appears in the difference for the divisibility test and determines which candidates contribute.",
+      "definitions": "Mathlib’s cardFactors counts the prime factors with multiplicity. Casting its value to an integer preserves the count.",
+      "dependencies": "The target uses the Mathlib arithmetic function cardFactors and the natural-to-integer cast.",
+      "hypotheses": "Each candidate is positive by the interval’s lower bound, matching the domain of Sun’s prime-factor count.",
+      "nonvacuity": "At a prime such as seventy-three the count is one, and at four the repeated prime factor gives a count of two.",
+      "quantifiers": "The filter evaluates the prime-factor count for every natural number in the positive candidate range.",
+      "scope_and_credit": "Sun defines the multiplicity count on page two, which supplies the arithmetic function used in the conjecture on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The candidate one has difference one and is excluded. At the first cutoff the prime seventy-three has difference seventy-two and is included.",
+      "clause": "integer-divisibility",
+      "conclusion": "The filter retains precisely the candidates whose difference is an integer multiple of eighteen.",
+      "definitions": "Both operands of the difference are cast to the integers, and integer divisibility implements the stated congruence.",
+      "dependencies": "Mathlib supplies integer casts, subtraction, divisibility, and the finite-set filter used in the count.",
+      "hypotheses": "The modulus is the fixed integer eighteen selected by the source. The test applies throughout the positive candidate range.",
+      "nonvacuity": "Seventy-three is prime and its difference after subtracting its factor count is a multiple of eighteen, giving a qualifying candidate.",
+      "quantifiers": "For each positive integer up to the real cutoff the filter tests divisibility of its integer difference by eighteen.",
+      "scope_and_credit": "Sun explicitly includes eighteen in the positive bias list on page eight and supplies its individual threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality fails the strict comparison. Between consecutive integers the counted set is constant and the right-hand threshold in the paper varies with the real cutoff.",
+      "clause": "strict-cardinality-bound",
+      "conclusion": "The Lean strict less-than relation has the quotient on the left and the count on the right, which matches the source’s strict lower bound.",
+      "definitions": "The cardinality of the filtered set is a natural number, and its real cast allows comparison with the real cutoff divided by eighteen.",
+      "dependencies": "Finite-set cardinality, real coercion, division, and the strict real order are supplied by Mathlib.",
+      "hypotheses": "The comparison is imposed from the source threshold seventy-three inclusive with eighteen fixed in both the filter and the quotient.",
+      "nonvacuity": "At the cutoff seventy-three the interval is inhabited and the comparison is a genuine constraint on its qualifying cardinality.",
+      "quantifiers": "The strict comparison is required at each real cutoff that satisfies the universal guard.",
+      "scope_and_credit": "The greater-than sign comes from Sun’s lower-bound group on page eight. The proof workspace accepts a proof of this proposition or of its negation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ff06ac8abf5fca04e708b4a49f6bd295bf5a4f9450d58d60ae9983eb29dc64af",
+  "repository": "lean4human/L4H-20261212-031459-E3FD-SunOmegaCongruenceCountExceedsOneEighteenth",
+  "reviewer_operation": "site-review-wdyhyBThqySt4abqcO11uzmTosuKrvTe_knMQO8gaig",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page two of the cited paper defines the positive integers and prime-factor multiplicity. Page eight explicitly includes eighteen in the list of moduli with the strict lower bound, gives the congruence test and real cutoff comparison, and sets the threshold for that modulus at seventy-three. The frozen statement and Lean proposition cover this entire individual case, including the endpoint and all real cutoffs above it.",
+  "source_digest": "dc936cccbe9f1341e4f256229edc4bb7a6384a3b005f9b2b656510b82640fc6d",
+  "target_id": "proposition"
+}
