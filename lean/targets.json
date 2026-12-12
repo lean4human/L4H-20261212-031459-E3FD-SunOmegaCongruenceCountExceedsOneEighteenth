@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-031459-E3FD-SunOmegaCongruenceCountExceedsOneEighteenth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that the following strict inequality holds for every real number $x\\ge 73$.\n\n$$\n\\#\\bigl\\{k\\in\\mathbb{Z}_{>0} : k\\le x,\\ 18\\mid \\bigl(k-\\Omega(k)\\bigr)\\bigr\\}>\\frac{x}{18}.\n$$",
+          "title": "Sun’s conjecture on the prime-factor congruence count modulo eighteen",
+          "value": "This case asks whether the count for the congruence between a positive integer and its prime-factor count always exceeds one eighteenth of the real cutoff from the stated threshold onward."
+        },
+        "zh": {
+          "statement": "证明或否证下列严格不等式对每个实数 $x\\ge 73$ 都成立。\n\n$$\n\\#\\bigl\\{k\\in\\mathbb{Z}_{>0} : k\\le x,\\ 18\\mid \\bigl(k-\\Omega(k)\\bigr)\\bigr\\}>\\frac{x}{18}.\n$$",
+          "title": "孙智伟关于模十八的素因子同余计数猜想",
+          "value": "这一项考察从给定阈值起，对每个实数截点，与自身素因子总数模十八同余的正整数个数是否严格超过截点的十八分之一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page eight, Conjecture One dot Two, the case of modulus eighteen in the strict lower bound.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun proposed this bound based on computations. The cited version gives the proposed threshold for modulus eighteen.",
+        "revision": "bde5771a74adfed2701de3af12b29b29222757eb",
+        "sha256": "dc936cccbe9f1341e4f256229edc4bb7a6384a3b005f9b2b656510b82640fc6d"
+      },
+      "state": "preparing",
+      "target_digest": "f4660ea48dd033327b5a9152105686b110e8c21a449527c55561b57b7c6914c3"
+    }
+  }
 }
